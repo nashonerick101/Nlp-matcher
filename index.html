@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TalentMatch AI - C3</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- A-Frame for the 3D environment -->
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <h1>TalentMatch AI</h1>
+            <p>Kenyan Job Portal & ICT Tender Bid-to-CV Semantic Matcher</p>
+        </div>
+
+        <span class="status">AI SYSTEM ONLINE</span>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <h2>Candidate and Tender Matching System</h2>
+            <p>
+                Analyze job requirements and candidate CVs using Natural
+                Language Processing, TF-IDF, cosine similarity and
+                rule-based inference.
+            </p>
+        </section>
+
+        <section class="input-section">
+
+            <div class="panel">
+                <h3>Job / Tender Requirements</h3>
+
+                <label for="jobTitle">Job Title</label>
+                <input
+                    type="text"
+                    id="jobTitle"
+                    placeholder="e.g. Network Administrator"
+                >
+
+                <label for="jobDescription">Job Description</label>
+                <textarea
+                    id="jobDescription"
+                    rows="8"
+                    placeholder="Enter the job requirements..."
+                ></textarea>
+            </div>
+
+            <div class="panel">
+                <h3>Candidate CV</h3>
+
+                <label for="candidateName">Candidate Name</label>
+                <input
+                    type="text"
+                    id="candidateName"
+                    placeholder="Enter candidate name"
+                >
+
+                <label for="cvText">CV Content</label>
+                <textarea
+                    id="cvText"
+                    rows="8"
+                    placeholder="Paste candidate CV here..."
+                ></textarea>
+
+                <button id="addCandidateBtn">
+                    Add Candidate
+                </button>
+            </div>
+
+        </section>
+
+        <section class="actions">
+            <button id="loadSamplesBtn" class="secondary-btn">
+                Load Sample Data
+            </button>
+
+            <button id="analyzeBtn" class="primary-btn">
+                Analyze and Rank Candidates
+            </button>
+        </section>
+
+        <section class="results-section">
+            <h2>Candidate Ranking Results</h2>
+
+            <div id="results">
+                <p class="empty-message">
+                    No analysis performed yet.
+                </p>
+            </div>
+        </section>
+
+        <section class="explain-section">
+            <h2>Explainable AI - Analysis Details</h2>
+
+            <div class="explain-grid">
+
+                <div class="panel">
+                    <h3>Extracted Keywords</h3>
+                    <div id="keywords">
+                        Waiting for analysis...
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Named Entities</h3>
+                    <div id="entities">
+                        Waiting for analysis...
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Inference Rules</h3>
+                    <div id="rules">
+                        Waiting for analysis...
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Decision Explanation</h3>
+                    <div id="explanation">
+                        Waiting for analysis...
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="visual-section">
+            <h2>3D Talent Matching Arena</h2>
+
+            <p>
+                The 3D environment visualizes candidate matching
+                and ranking results.
+            </p>
+
+            <a-scene embedded class="arena">
+
+                <a-sky color="#101827"></a-sky>
+
+                <a-plane
+                    position="0 0 0"
+                    rotation="-90 0 0"
+                    width="20"
+                    height="20"
+                    color="#18243a">
+                </a-plane>
+
+                <a-entity
+                    position="0 1.6 5"
+                    camera
+                    look-controls>
+                </a-entity>
+
+                <a-entity light="type: ambient; intensity: 0.8"></a-entity>
+
+                <a-entity
+                    light="type: directional; intensity: 1"
+                    position="2 5 3">
+                </a-entity>
+
+                <a-text
+                    value="TALENTMATCH AI"
+                    position="-2 3 -4"
+                    color="#00e5ff"
+                    width="6">
+                </a-text>
+
+                <a-box
+                    id="candidate1"
+                    position="-2 1 -4"
+                    color="#00c9a7"
+                    depth="1"
+                    height="2"
+                    width="1">
+                </a-box>
+
+                <a-box
+                    id="candidate2"
+                    position="0 1 -4"
+                    color="#f4b942"
+                    depth="1"
+                    height="2"
+                    width="1">
+                </a-box>
+
+                <a-box
+                    id="candidate3"
+                    position="2 1 -4"
+                    color="#e85d75"
+                    depth="1"
+                    height="2"
+                    width="1">
+                </a-box>
+
+                <a-text
+                    value="Candidate 1"
+                    position="-2.5 2.3 -4"
+                    color="white"
+                    width="3">
+                </a-text>
+
+                <a-text
+                    value="Candidate 2"
+                    position="-0.5 2.3 -4"
+                    color="white"
+                    width="3">
+                </a-text>
+
+                <a-text
+                    value="Candidate 3"
+                    position="1.5 2.3 -4"
+                    color="white"
+                    width="3">
+                </a-text>
+
+            </a-scene>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            COM 316 - Artificial Intelligence and Expert Systems |
+            Group C | Case Study C3
+        </p>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+
+</body>
+</html>

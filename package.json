@@ -1,0 +1,10 @@
+
+{
+  "name": "talentmatch-ai",
+  "version": "1.0.0",
+  "description": "Kenyan Job Portal and ICT Tender Bid-to-CV Semantic Matcher",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/testCases.js"
+  }
+}
